@@ -19,7 +19,7 @@ if not args:
     sys.exit(1)
 else:
     for file in args:
-        if not file.endswith(extensions):
+        if not file.endswith(extensions) or os.path.isdir(file):
             print(f"Sorry, {file} is not a picture")
         else:
             print(f"{file} is a picture")
