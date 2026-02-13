@@ -21,6 +21,29 @@ def get_pictures(files):
     """
     return [file for file in files if file.endswith(extensions)]
 
+def rename(pictures, picture):
+    """
+    Rename next files in numbering order after removing a picture
+
+    Args:
+        pictures (list): list with images gotten via 'get_pictures' function
+        picture (string): name of the image that's being removed
+
+    """
+    i = pictures.index(picture) + 1
+    current_number = dict(name = picture[:4], type = picture[4:])
+    os.system(f"rm {picture}")
+
+    while i <= len(pictures):
+        print(i)
+        next_number = dict(name = pictures[i][:4], type = pictures[i][4:])
+
+        os.system(f"mv {next_number["name"]}{next_number["type"]} {current_number["name"]}{current_number["type"]}")
+
+        current_number["name"] = next_number["name"]
+        current_number["type"] = next_number["type"]
+        i += 1
+
 # Check if user has specified arguments
 if not args:
     print("Error: no files specified. Killing current process")
@@ -32,4 +55,4 @@ else:
         if not file.endswith(extensions) or os.path.isdir(file):
             print(f"Sorry, {file} is not a picture")
         else:
-            os.system(f'rm {file}')
+            rename(pictures, file)
