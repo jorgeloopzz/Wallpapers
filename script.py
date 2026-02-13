@@ -34,8 +34,7 @@ def rename(pictures, picture):
     current_number = dict(name = picture[:4], type = picture[4:])
     os.system(f"rm {picture}")
 
-    while i <= len(pictures):
-        print(i)
+    while i < len(pictures):
         next_number = dict(name = pictures[i][:4], type = pictures[i][4:])
 
         os.system(f"mv {next_number["name"]}{next_number["type"]} {current_number["name"]}{current_number["type"]}")
