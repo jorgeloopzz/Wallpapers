@@ -43,15 +43,21 @@ def rename(pictures, picture):
         current_number["type"] = next_number["type"]
         i += 1
 
-# Check if user has specified arguments
-if not args:
-    print("Error: no files specified. Killing current process")
-    print("Use case: './script.py <image1> <image2> ...'")
-    sys.exit(1)
-else:
-    pictures = get_pictures(sorted(os.listdir()))
-    for file in args:
-        if not file.endswith(extensions) or os.path.isdir(file):
-            print(f"Sorry, {file} is not a picture")
-        else:
-            rename(pictures, file)
+#########################
+#                       #
+#   MAIN ENTRY POINT    #
+#                       #
+#########################
+if __name__ == "__main__":
+    # Check if user has specified arguments
+    if not args:
+        print("Error: no files specified. Killing current process")
+        print("Use case: './script.py <image1> <image2> ...'")
+        sys.exit(1)
+    else:
+        pictures = get_pictures(sorted(os.listdir()))
+        for file in args:
+            if not file.endswith(extensions) or os.path.isdir(file):
+                print(f"Sorry, {file} is not a picture")
+            else:
+                rename(pictures, file)
