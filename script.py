@@ -21,27 +21,23 @@ def get_pictures(files):
     """
     return [file for file in files if file.endswith(extensions)]
 
-def rename(pictures, picture):
+def rename(original_dir, new_dir):
     """
-    Rename next files in numbering order after removing a picture
+    Rename files comparing directory content
+    before and after removing the pictures
 
     Args:
-        pictures (list): list with images gotten via 'get_pictures' function
-        picture (string): name of the image that's being removed
+        original_dir (list): dir content before removing pictures
+        new_dir (list): dir content after removing pictures
 
     """
-    i = pictures.index(picture) + 1
-    current_number = dict(name = picture[:4], type = picture[4:])
-    os.system(f"rm {picture}")
 
-    while i < len(pictures):
-        next_number = dict(name = pictures[i][:4], type = pictures[i][4:])
+    for i in range(len(new_dir)):
+        new_number = new_dir[i]
+        original_number = original_dir[i]
 
-        os.system(f"mv {next_number["name"]}{next_number["type"]} {current_number["name"]}{current_number["type"]}")
-
-        current_number["name"] = next_number["name"]
-        current_number["type"] = next_number["type"]
-        i += 1
+        if new_number != original_number:
+            os.system(f"mv {new_number} {original_number[:4]}{new_number[4:]}")
 
 #########################
 #                       #
