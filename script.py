@@ -51,9 +51,11 @@ if __name__ == "__main__":
         print("Use case: './script.py <image1> <image2> ...'")
         sys.exit(1)
     else:
-        pictures = get_pictures(sorted(os.listdir()))
+        before_removing = get_pictures(sorted(os.listdir()))
         for file in args:
             if not file.endswith(extensions) or os.path.isdir(file):
                 print(f"Sorry, {file} is not a picture")
             else:
-                rename(pictures, file)
+                os.system(f"rm {file}")
+        after_removing = get_pictures(sorted(os.listdir()))
+        rename(before_removing, after_removing)
