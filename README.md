@@ -8,5 +8,10 @@ I've been collecting these wallpapers for a long time and I've got mostly from t
 
 There is a lot of variety, you have nature, landscapes, superheroes and many others topics to put on your desktop.
 
-- If you wanna have them: `git clone https://github.com/Jorgedeveloopzz/Wallpapers.git` or [download the ZIP](https://github.com/jorgeloopzz/Wallpapers/archive/refs/heads/main.zip) and extract it.
+## 🐍 Script
 
+As you can notice, removing pictures can be a quite annoying process. If you wanted to take off `0001.jpg`, then you'd have to rename every single picture to get the correct order. That's the purpose of the script. Run the following command, and everything will be fine.
+
+```bash
+./script.py <image1> <image2> ...
+```
