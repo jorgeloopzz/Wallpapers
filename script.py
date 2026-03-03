@@ -24,17 +24,14 @@ def rename(original_dir, new_dir):
     before and after removing the pictures
 
     Args:
-        original_dir (list): dir content before removing pictures
-        new_dir (list): dir content after removing pictures
+        original_dir (list): dir content with only pictures before removing
+        new_dir (list): dir content with only pictures after removing
 
     """
 
-    for i in range(len(new_dir)):
-        new_number = new_dir[i]
-        original_number = original_dir[i]
-
-        if new_number != original_number:
-            target_name = f"{original_number[:4]}{new_number[4:]}"
+    for original_name, new_name in zip(original_dir, new_dir):
+        if new_name != original_name:
+            target_name = f"{original_name[:4]}{new_name[4:]}"
             os.rename(new_number, target_name)
 
 #########################
