@@ -32,7 +32,7 @@ def rename(original_dir, new_dir):
     for original_name, new_name in zip(original_dir, new_dir):
         if new_name != original_name:
             target_name = f"{original_name[:4]}{new_name[4:]}"
-            os.rename(new_number, target_name)
+            os.rename(new_name, target_name)
 
 #########################
 #                       #
