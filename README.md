@@ -1,15 +1,12 @@
-## ❓ Where do I get them?
+# ❓ Where do I get them?
 
-I've been collecting these wallpapers for a long time and I've got mostly from this [r/wallpaper](https://www.reddit.com/r/wallpaper/) subreddit, but also I often visit [Unsplash](https://unsplash.com/) or [Pexels](https://www.pexels.com/).
+I've been collecting these wallpapers for a long time from this [r/wallpaper](https://www.reddit.com/r/wallpaper/) subreddit, but I often visit [Unsplash](https://unsplash.com/) and [Pexels](https://www.pexels.com/) too.
 
-## 🖌️ Style of wallpapers
+# 🐍 Script
 
-There is a lot of variety, you have nature, landscapes, superheroes and many others topics to put on your desktop.
-
-## 🐍 Script
-
-As you can notice, removing pictures can be a quite annoying process. If you wanted to take off `0001.jpg`, then you'd have to rename every single picture to get the correct order. That's the purpose of the script. Run the following command, and everything will be fine.
+As you can notice, removing images can be a quite annoying process. If you wanted to take off `0001.jpg`, then you'd have to rename *manually* every single picture to get the files correctly sorted. `script.py` automates this process, simply run:
 
 ```bash
 ./script.py <image1> <image2> ...
+
 ```
