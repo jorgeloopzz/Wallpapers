@@ -8,5 +8,4 @@ As you can notice, removing images can be a quite annoying process. If you wante
 
 ```bash
 ./script.py <image1> <image2> ...
-
 ```
